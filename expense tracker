@@ -1,0 +1,126 @@
+package ExpenseTracker;
+
+import java.util.ArrayList;
+import java.util.InputMismatchException;
+import java.util.List;
+import java.util.Scanner;
+
+class ExpenseTracker{
+    String date;
+    String category;
+    double amount;
+
+    ExpenseTracker(String date, String category, double amount) {
+        this.date = date;
+        this.category = category;
+        this.amount = amount;
+    }
+
+    @Override
+    public String toString() {
+        return "Date: " + date + ", Category: " + category + ", Amount: ₹" + amount;
+    }
+}
+
+class ExpenseManager {
+    private List<Expense> expenses = new ArrayList<>();
+
+    void addExpense(String date, String category, double amount) {
+        expenses.add(new ExpenseTracker(date, category, amount));
+        System.out.println("Expense added successfully!");
+    }
+
+    void viewAllExpenses() {
+        if (expenses.isEmpty()) {
+            System.out.println("No expenses found!");
+            return;
+        }
+        for (Expense e : expenses) {
+            System.out.println(e);
+        }
+    }
+
+    void searchByCategory(String category) {
+        boolean found = false;
+        for (Expense e : expenses) {
+            if (e.category.equalsIgnoreCase(category)) {
+                System.out.println(e);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No expenses found in this category!");
+        }
+    }
+
+    void expenseSummary() {
+        double total = 0;
+        for (Expense e : expenses) {
+            total += e.amount;
+        }
+        System.out.println("Total Expenses: ₹" + total);
+    }
+}
+
+public class ExpenseTracker{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ExpenseManager manager = new ExpenseManager();
+
+        while (true) {
+            System.out.println("\n======= PERSONAL EXPENSE TRACKER =======");
+            System.out.println("1. Add Expense");
+            System.out.println("2. View All Expenses");
+            System.out.println("3. Search by Category");
+            System.out.println("4. Expense Summary");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+
+            int choice;
+            try {
+                choice = sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input! Please enter a number.");
+                sc.nextLine();
+                continue;
+            }
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter Date (DD-MM-YYYY): ");
+                    String date = sc.nextLine();
+                    System.out.print("Enter Category: ");
+                    String category = sc.nextLine();
+                    System.out.print("Enter Amount (₹): ");
+                    double amount = sc.nextDouble();
+                    sc.nextLine();
+                    manager.addExpense(date, category, amount);
+                    break;
+
+                case 2:
+                    manager.viewAllExpenses();
+                    break;
+
+                case 3:
+                    System.out.print("Enter Category to Search: ");
+                    String searchCategory = sc.nextLine();
+                    manager.searchByCategory(searchCategory);
+                    break;
+
+                case 4:
+                    manager.expenseSummary();
+                    break;
+
+                case 5:
+                    System.out.println("Exiting... Thank you!");
+                    sc.close();
+                    System.exit(0);
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Please try again.");
+            }
+        }
+    }
+}
