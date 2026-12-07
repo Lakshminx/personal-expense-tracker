@@ -5,12 +5,12 @@ import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
-class ExpenseTracker{
+class Expense {
     String date;
     String category;
     double amount;
 
-    ExpenseTracker(String date, String category, double amount) {
+    Expense(String date, String category, double amount) {
         this.date = date;
         this.category = category;
         this.amount = amount;
@@ -26,7 +26,7 @@ class ExpenseManager {
     private List<Expense> expenses = new ArrayList<>();
 
     void addExpense(String date, String category, double amount) {
-        expenses.add(new ExpenseTracker(date, category, amount));
+        expenses.add(new Expense(date, category, amount));
         System.out.println("Expense added successfully!");
     }
 
@@ -62,7 +62,7 @@ class ExpenseManager {
     }
 }
 
-public class ExpenseTracker{
+public class ExpenseTracker {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         ExpenseManager manager = new ExpenseManager();
